@@ -1,9 +1,12 @@
-def cal(odd, pba):
+def cal(odd, pba,amt):
+    # odd = BETTING/BOOKMAKERS ODD
+    # pba = YOUR GAME PROBABILITY (MAX 100%)
+    # amt = AMOUT OF BANKROLL
+    
     odd = float(odd)
     pba = float(pba)
     # print("Probability:", pba)  # Debugging print
     
-    amt = 100
     odd -= 1  # Ensure we don't divide by zero
 
     proba = round(pba / 100, 4)
@@ -13,4 +16,5 @@ def cal(odd, pba):
         return 0
 
     f = round((((odd * proba) - (loss)) / odd) * amt)
+
     return f
